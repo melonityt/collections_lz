@@ -1,4 +1,8 @@
 import pandas as pd
+import tracemalloc
+
+tracemalloc.start()
+
 df = pd.read_csv('address_book.csv', index_col=0, sep=',')              #считываем нашу таблицу
 
 # df = pd.DataFrame({
@@ -49,4 +53,8 @@ while flag is True:
         n = input(f'Обновлённая таблица:\n\n{df}\n\nВведите следующую команду для работы(*1,2,3,4) ')
 
 
+current, peak = tracemalloc.get_traced_memory()
+print(f"Сейчас занято объектами Python: {current / 1024 / 1024:.2f} МиБ")
+print(f"Пик за время работы: {peak / 1024 / 1024:.2f} МиБ")
 
+tracemalloc.stop()
